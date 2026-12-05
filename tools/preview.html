@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile preview</title>
+<!--
+  A stand-in for the GitHub profile page, with the same README column widths
+  (846 px from 1280 up, 578 at 1012, 398 at 768, 308 on a 390 phone).
+  Written by tools/preview.py from a README; open it through a local server
+  with ?theme=dark or ?theme=light.
+-->
+<style>
+  :root { --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --border:#d1d9e0; --box:#ffffff; --link:#0969da }
+  .dark { --bg:#0d1117; --fg:#f0f6fc; --muted:#9198a1; --border:#3d444d; --box:#0d1117; --link:#4493f8 }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif }
+  header { height:64px; border-bottom:1px solid var(--border); background:var(--bg) }
+  .page { max-width:1280px; margin:0 auto; padding:24px 32px; display:flex; gap:24px; align-items:flex-start }
+  aside { width:296px; flex:none }
+  aside img { width:296px; height:296px; border-radius:50%; border:1px solid var(--border) }
+  aside h1 { margin:16px 0 0; font-size:24px; line-height:1.25 }
+  aside .login { color:var(--muted); font-size:20px; font-weight:300 }
+  main { flex:1; min-width:0 }
+  .box { border:1px solid var(--border); border-radius:6px; padding:24px; background:var(--box) }
+  .box .path { font:12px ui-monospace,SFMono-Regular,Menlo,monospace; margin-bottom:16px }
+  /* GitHub's .markdown-body: 16 px text at 1.5, paragraphs with only a bottom margin */
+  article { font-size:16px; line-height:1.5 }
+  article img { max-width:100%; box-sizing:content-box; background-color:var(--box) }
+  article a { color:var(--link); text-decoration:none }
+  article p { margin:0 0 16px }
+  article > :first-child { margin-top:0 }
+  @media (max-width:1279px) { .page { padding:24px } }
+  @media (max-width:1011px) { aside { width:220px } aside img { width:220px; height:220px } }
+  @media (max-width:767px) {
+    .page { display:block; padding:16px }
+    aside { width:auto; display:flex; gap:16px; align-items:center; margin-bottom:24px }
+    aside img { width:64px; height:64px }
+    aside h1 { margin:0; font-size:20px }
+    .box { padding:16px 24px 24px }
+  }
+</style>
+<body>
+<header></header>
+<div class="page">
+  <aside>
+    <img src="%AVATAR%" alt="">
+    <div><h1>芯 𝚈𝚘𝚑𝚊𝚔𝚒</h1><div class="login">yohaki-ofi</div></div>
+  </aside>
+  <main>
+    <div class="box">
+      <div class="path">yohaki-ofi / README.md</div>
+      <article>
+%README%
+      </article>
+    </div>
+  </main>
+</div>
+<script>
+  const theme = new URLSearchParams(location.search).get('theme');
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+name: Card
+
+# Refreshes the live numbers on the profile card every night (just after
+# midnight at UTC+5, where the day counter turns over) and whenever the
+# config or the generator changes. Commits come from github-actions[bot], so
+# the contribution graph the card reports on is never touched by the card.
+
+on:
+  schedule:
+    - cron: "7 19 * * *"   # 00:07 at UTC+5
+  push:
+    branches: [main]
+    paths:
+      - config.yml
+      - build.py
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+      - tests/**
+      - card/**
+      - fonts/**
+      - .github/workflows/card.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: card
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.12"
+
+      - name: Test, refresh and commit on current main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin refs/heads/main
+            git checkout --detach FETCH_HEAD
+            uv run --locked ruff check card build.py tests tools/fonts.py tools/icons.py tools/preview.py
+            uv run --locked python -m unittest discover -s tests
+            uv run --locked build.py --fetch
+            uv run --locked build.py --check
+            git add -- README.md assets stats.json
+            if git diff --cached --quiet; then
+              echo "card unchanged"
+              exit 0
+            fi
+            git commit -m "Refresh card $(TZ=Etc/GMT-5 date +%F)"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::could not push the refreshed card"
+          exit 1

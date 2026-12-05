@@ -1,0 +1,79 @@
+# The profile: a boarding pass on the YHK Atelier Line, luggage tags with the
+# places to find me, a page from the logbook with the numbers, and a postcard
+# from the atelier. build.py renders the pass, the logbook and the postcard
+# twice (wide for desktop, narrow for phones), the tags once for each window
+# width, and refreshes the README. Edit this file, never the SVGs.
+#
+# New characters the bundled fonts lack (fresh kanji, mostly) need one run of
+# `uv run tools/fonts.py`; the build stops and names any missing glyph.
+
+login: yohaki-ofi
+orgs: [yhk-atelier]          # their public repositories count too
+timezone: Etc/GMT-5          # UTC+5; the Etc/ sign is inverted
+
+identity:
+  name: Yohaki
+  seal: 芯
+  role: Building blocks for interfaces, and the tools to work with them.
+  line: YHK Atelier Line
+  opened: 2026-11-05         # day one; the pass number counts from it
+
+ticket:
+  kind: Boarding pass
+  kind_jp: 乗車券
+  from: { en: The margin, jp: 余白 }
+  to: { en: The atelier, jp: 工房 }
+  seat: "Window, with tea"
+  # The stack I reach for, packed as hand luggage.
+  carry_on: [Rust, TypeScript, Python, Slint, Quickshell, SVG]
+
+# What is on the bench. Plain words; it is read as a note, not a resume.
+postcard:
+  kind: Postcard
+  kind_jp: 葉書
+  written: 2026-12-04      # the day these lines were last changed; signed under them
+  greeting: Greetings from the atelier
+  greeting_jp: 工房より
+  lines:
+    - { label: Now, text: "Working on icons." }
+    - { label: Later, text: "YHK Studio comes later." }
+  # One P.S. at a time, in turn.
+  ps:
+    - { text: "Quiet, and one precise detail.", by: the atelier's rule }
+    - { text: "Less, but better.", by: Dieter Rams }
+    - { text: "The details are not the details. They make the design.", by: Charles Eames }
+    - { text: "一期一会. One time, one meeting.", by: the tea ceremony }
+  sent_from: Sent from Arch Linux, Hyprland, Neovim and fish.
+  to: ["To whoever reads this,", "somewhere on GitHub."]
+
+# Each link becomes a luggage tag. A new place is one line with its address;
+# the name, the handle and the mark are read from the URL for some forty sites
+# (see card/links.py), anything else gets a globe. label, handle and icon
+# override what is read. Order here is order there. The tags hang in rows of
+# up to three that start and end where the pass does: 3, 2+2, 3+2, 3+3, 3+2+2...
+links:
+  - { url: "https://github.com/yhk-atelier", label: YHK Atelier, icon: atelier }
+  - { url: "https://ko-fi.com/yohaki_ofi" }
+  - { url: "https://www.reddit.com/user/yohaki-ofi/" }
+
+# Public repositories (mine and the orgs') are listed in the logbook once
+# there are any. pin puts some first, hide keeps some off, max caps the list.
+works:
+  max: 3
+  pin: []
+  hide: []
+
+# The order of the blocks on the page; leave one out to hide it.
+sections: [ticket, links, postcard, log]
+
+# From the avatar: the vermilion disc, porcelain of the cup, the gold of the
+# diadem, the near-black of the bow.
+palette:
+  paper: "#F6E7D9"         # ticket stock
+  paper_line: "#E4CDBB"
+  ink: "#24150F"
+  ink_mid: "#5E463D"
+  ink_soft: "#8A6F64"
+  vermilion: "#E23A02"
+  gold: "#DAAB73"
+  white: "#FBF1E8"
