@@ -136,6 +136,8 @@ class Render(unittest.TestCase):
                          "3 of 25 days", "5 Nov 2026", "Stamp card"):
                 self.assertIn(text, svg, (size, text))
             self.assertNotIn("YHK Atelier Line", svg)  # the notebook is not a railway line
+            self.assertIn("</svg>Yohaki</div>", svg, size)  # the numbers are the account's, so is the name
+            self.assertNotIn("</svg>YHK Atelier</div>", svg, size)
             # three stamps, the first on the atelier's first day, and the ring of today
             self.assertEqual(svg.count('class="sc-n done"'), 3, size)
             self.assertIn('class="sc-n done">5<', svg)

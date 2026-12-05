@@ -204,11 +204,11 @@ def log(kit: Kit, n: Numbers, shown: list[dict]) -> tuple[str, int]:
     x0, pad = (68, 30) if L.wide else (52, 22) if L.mid else (42, 18)
     cw = w - x0 - pad
     margin_x = 44 if L.wide else 34 if L.mid else 28
-    atelier = c["line"].removesuffix(" Line")
+    owner = c["name"]  # the numbers are the personal account's, so the logbook is too
 
     top = (f'<div class="lb-top" style="left:{x0}px;top:{20 if L.wide else 18}px;width:{cw}px">'
            f'<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="18" viewBox="0 0 14 18">'
-           f'<path d="{star(7, 9, 5, 8)}" fill="{p["vermilion"]}"/></svg>{esc(atelier)}</div>'
+           f'<path d="{star(7, 9, 5, 8)}" fill="{p["vermilion"]}"/></svg>{esc(owner)}</div>'
            f'<div class="kind">{n.year} · Logbook<em>日誌</em></div></div>'
            f'<i class="rule" style="left:{x0}px;top:{54 if L.wide else 50}px;width:{cw}px"></i>')
 
