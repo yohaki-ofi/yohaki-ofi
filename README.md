@@ -17,7 +17,7 @@
 </picture></div>
 
 <div align="center"><picture>
-  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-narrow.svg?v=178032fc0d">
-  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-mid.svg?v=78899ab300">
-  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-wide.svg?v=b87a3897a5" alt="Yohaki's logbook. 3 contributions in 2026, 1 public repository, 0 stars, 0 followers. Streak 1 day, longest 1. 2 of 32 days at the bench. Languages: Python 99%, HTML 1%.">
+  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-narrow.svg?v=09d57ac156">
+  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-mid.svg?v=a4fbde4d5a">
+  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-wide.svg?v=629390f5ee" alt="Yohaki's logbook. 4 contributions in 2026, 1 public repository, 0 stars, 0 followers. Streak 1 day, longest 1. 2 of 32 days at the bench. Languages: Python 99%, HTML 1%.">
 </picture></div>
