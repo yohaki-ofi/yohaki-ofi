@@ -25,7 +25,7 @@ ticket:
   to: { en: The atelier, jp: 工房 }
   seat: "Window, with tea"
   # The stack I reach for, packed as hand luggage.
-  carry_on: [Rust, TypeScript, Python, Slint, Quickshell, SVG]
+  carry_on: [Rust, TypeScript, Python, Slint]
 
 # What is on the bench. Plain words; it is read as a note, not a resume.
 postcard:
