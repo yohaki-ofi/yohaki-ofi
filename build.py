@@ -6,7 +6,7 @@ width, and the README that puts them in order.
     uv run build.py --fetch    # refresh stats.json from GitHub first (needs GH_TOKEN)
     uv run build.py --check    # fail if the committed files are stale
     uv run build.py --date 2026-12-01   # render as if it were that day
-    uv run build.py --out DIR  # write somewhere else (previews, experiments)
+    uv run build.py --out DIR  # write a preview with relative image paths
 """
 
 import argparse
@@ -45,7 +45,7 @@ def numbers(config: dict, stats: dict, today: date) -> data.Numbers:
     return data.numbers(stats, config["login"], opened, today)
 
 
-def render_all(config: dict, today: date, stats: dict | None = None) -> dict[str, str]:
+def render_all(config: dict, today: date, stats: dict | None = None, *, local_assets: bool = False) -> dict[str, str]:
     stats = data.load(STATS) if stats is None else stats
     n = numbers(config, stats, today)
     shown = works.pick(stats.get("repos", []), config["login"], config.get("works", {}))
@@ -58,14 +58,17 @@ def render_all(config: dict, today: date, stats: dict | None = None) -> dict[str
     for shelf in tags.SHELVES.values():
         for link, (width, left, right) in zip(found, tags.plan(len(found), shelf)):
             files[f"assets/tag-{link['slug']}-{shelf.name}.svg"] = render_tag(config, link, shelf, width, left, right)
-    files["README.md"] = readme(config, files, n, found, shown)
+    files["README.md"] = readme(config, files, n, found, shown, local_assets=local_assets)
     return files
 
 
-def readme(config: dict, files: dict, n: data.Numbers, found: list[dict], shown: list[dict]) -> str:
+def readme(config: dict, files: dict, n: data.Numbers, found: list[dict], shown: list[dict],
+           *, local_assets: bool = False) -> str:
     login = config["login"]
 
     def url(name: str) -> str:
+        if local_assets:
+            return f"assets/{name}"
         token = hashlib.sha256(files[f"assets/{name}"].encode()).hexdigest()[:10]
         return RAW.format(login=login, name=name, token=token)
 
@@ -126,7 +129,7 @@ def main(argv=None) -> int:
     mode.add_argument("--fetch", action="store_true", help="refresh stats.json from GitHub")
     mode.add_argument("--check", action="store_true", help="read-only check for stale generated files")
     parser.add_argument("--date", type=date.fromisoformat, help="render as of this day")
-    parser.add_argument("--out", type=Path, default=ROOT, help="where to write (default: the repository)")
+    parser.add_argument("--out", type=Path, default=ROOT, help="write a local preview elsewhere (default: the repository)")
     parser.add_argument("--config", type=Path, default=ROOT / "config.yml")
     parser.add_argument("--stats", type=Path, default=STATS)
     args = parser.parse_args(argv)
@@ -134,8 +137,8 @@ def main(argv=None) -> int:
     config = load_config(args.config)
     today = args.date or data.today_in(config["timezone"])
     stats = data.fetch(config["login"], config.get("orgs", []), today) if args.fetch else data.load(args.stats)
-    files = render_all(config, today, stats)
     out = args.out
+    files = render_all(config, today, stats, local_assets=out.resolve() != ROOT)
     stale = [path for path, text in files.items()
              if not (out / path).exists() or (out / path).read_text(encoding="utf-8") != text]
     # pieces the build made before and no longer makes: a link or a work that left

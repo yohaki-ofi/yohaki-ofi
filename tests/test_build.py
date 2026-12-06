@@ -348,6 +348,10 @@ class Growth(unittest.TestCase):
             self.assertFalse((out / "assets/tag-myspace-wide.svg").exists())
             self.assertFalse((out / "assets/work-old-repo.svg").exists())
             self.assertTrue((out / "assets/avatar.svg").exists())
+            readme = (Path(tmp) / "README.md").read_text(encoding="utf-8")
+            self.assertIn('srcset="assets/ticket-narrow.svg"', readme)
+            self.assertIn('src="assets/tag-ko-fi-wide.svg"', readme)
+            self.assertNotIn("raw.githubusercontent.com", readme)
             self.assertEqual(build.main(["--out", tmp, "--date", "2026-11-29", "--check"]), 0)
 
     def test_an_old_postcard_is_noted(self):

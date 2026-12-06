@@ -38,6 +38,5 @@ These links identify destinations and do not imply endorsement.
 `card/tags.py` draws the atelier, cup, star and other marks listed in
 `card/links.py:DRAWN` separately. They are not extracted by `tools/icons.py`.
 
-The local preview avatar is profile artwork, not a bundled font or icon-library
-asset. This document does not grant a separate reuse license for that artwork,
-the profile identity or third-party trademarks.
+These notices do not grant a reuse license for the profile artwork,
+profile identity or third-party trademarks.

@@ -1,8 +1,8 @@
 # The profile: a boarding pass on the YHK Atelier Line, luggage tags with the
 # places to find me, a page from the logbook with the numbers, and a postcard
 # from the atelier. build.py renders the pass, the logbook and the postcard
-# twice (wide for desktop, narrow for phones), the tags once for each window
-# width, and refreshes the README. Edit this file, never the SVGs.
+# at wide, medium and narrow widths, with a fourth width for luggage tags,
+# and refreshes the README. Edit this file, never the generated SVGs.
 #
 # New characters the bundled fonts lack (fresh kanji, mostly) need one run of
 # `uv run tools/fonts.py`; the build stops and names any missing glyph.
