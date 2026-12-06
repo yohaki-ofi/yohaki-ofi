@@ -43,7 +43,7 @@ postcard:
     - { text: "Less, but better.", by: Dieter Rams }
     - { text: "The details are not the details. They make the design.", by: Charles Eames }
     - { text: "一期一会. One time, one meeting.", by: the tea ceremony }
-  sent_from: Sent from Arch Linux, Hyprland, Neovim and fish.
+  sent_from: Sent from Arch Linux, Hyprland and fish.
   to: ["To whoever reads this,", "somewhere on GitHub."]
 
 # Each link becomes a luggage tag. A new place is one line with its address;
