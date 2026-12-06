@@ -2,3 +2,10 @@ __pycache__/
 .venv/
 .ruff_cache/
 .lab/
+
+# Local authoring and preview files
+/tools/preview.py
+/tools/preview.html
+/tools/preview-avatar.webp
+/AGENTS.md
+/MAINTENANCE.ru.md

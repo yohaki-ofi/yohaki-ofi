@@ -51,7 +51,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --depth=1 origin refs/heads/main
             git checkout --detach FETCH_HEAD
-            uv run --locked ruff check card build.py tests tools/fonts.py tools/icons.py tools/preview.py
+            uv run --locked ruff check card build.py tests tools/fonts.py tools/icons.py
             uv run --locked python -m unittest discover -s tests
             uv run --locked build.py --fetch
             uv run --locked build.py --check
