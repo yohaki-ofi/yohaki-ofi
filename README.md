@@ -1,8 +1,8 @@
 <!-- Built by build.py from config.yml; edit those, not this file. -->
 <div align="center"><picture>
-  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/ticket-narrow.svg?v=2ba9f26c8d">
-  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/ticket-mid.svg?v=1f67df4779">
-  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/ticket-wide.svg?v=f09e437ce0" alt="Yohaki, YHK Atelier Line. Boarding pass for Yohaki. Building blocks for interfaces, and the tools to work with them. Day 47 of the atelier, status: nearby. Carry-on: Rust, TypeScript, Python, Slint.">
+  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/ticket-narrow.svg?v=e299974bf1">
+  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/ticket-mid.svg?v=b451e6e052">
+  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/ticket-wide.svg?v=2c6de5c433" alt="Yohaki, YHK Atelier Line. Boarding pass for Yohaki. Building blocks for interfaces, and the tools to work with them. Day 48 of the atelier, status: nearby. Carry-on: Rust, TypeScript, Python, Slint.">
 </picture></div>
 
 <p align="center"><a href="https://github.com/yhk-atelier"><picture><source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/tag-yhk-atelier-narrow.svg?v=9d970ed875"><source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/tag-yhk-atelier-mid.svg?v=5bce938d98"><source media="(max-width: 1279px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/tag-yhk-atelier-laptop.svg?v=59c346d01d"><img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/tag-yhk-atelier-wide.svg?v=6b80ecde76" align="top" alt="YHK Atelier: github.com/yhk-atelier"></picture></a><a
@@ -11,13 +11,13 @@
 </p>
 
 <div align="center"><picture>
-  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/postcard-narrow.svg?v=317fb48be4">
-  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/postcard-mid.svg?v=4b63b2924a">
-  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/postcard-wide.svg?v=091b7f25a0" alt="Greetings from the atelier, 21 December 2026. A postcard from Yohaki. Written 4 December 2026. Now: Working on icons. Later: YHK Studio comes later. P.S. Quiet, and one precise detail. — the atelier's rule. P.S. Less, but better. — Dieter Rams. P.S. The details are not the details. They make the design. — Charles Eames. P.S. 一期一会. One time, one meeting. — the tea ceremony. Sent from Arch Linux, Hyprland and fish.">
+  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/postcard-narrow.svg?v=c9945a858c">
+  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/postcard-mid.svg?v=85c68342e6">
+  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/postcard-wide.svg?v=48c27098fa" alt="Greetings from the atelier, 22 December 2026. A postcard from Yohaki. Written 4 December 2026. Now: Working on icons. Later: YHK Studio comes later. P.S. Quiet, and one precise detail. — the atelier's rule. P.S. Less, but better. — Dieter Rams. P.S. The details are not the details. They make the design. — Charles Eames. P.S. 一期一会. One time, one meeting. — the tea ceremony. Sent from Arch Linux, Hyprland and fish.">
 </picture></div>
 
 <div align="center"><picture>
-  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-narrow.svg?v=b444e42c0c">
-  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-mid.svg?v=88cf2dff5f">
-  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-wide.svg?v=d5dc856624" alt="Yohaki's logbook. 8 contributions in 2026, 1 public repository, 0 stars, 0 followers. Streak 0 days, longest 2. 3 of 47 days at the bench.">
+  <source media="(max-width: 879px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-narrow.svg?v=8adeee883d">
+  <source media="(max-width: 1159px)" srcset="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-mid.svg?v=59ea1bcd8b">
+  <img src="https://raw.githubusercontent.com/yohaki-ofi/yohaki-ofi/main/assets/log-wide.svg?v=8916e74032" alt="Yohaki's logbook. 8 contributions in 2026, 1 public repository, 0 stars, 0 followers. Streak 0 days, longest 2. 3 of 48 days at the bench.">
 </picture></div>
